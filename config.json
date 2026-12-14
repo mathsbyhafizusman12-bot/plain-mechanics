@@ -1,0 +1,153 @@
+
+{
+  "channel": {
+    "name": "Plain Mechanics",
+    "language": "en",
+    "name_status": "WORKING NAME - check availability on YouTube before creating the channel"
+  },
+  "schedule": {
+    "weekly_slots": {
+      "mon": "short",
+      "tue": "long",
+      "wed": "short",
+      "fri": "long",
+      "sat": "short"
+    },
+    "publish_time_utc": "15:00",
+    "horizon_days": 30,
+    "start_offset_days": 1
+  },
+  "formats": {
+    "long": {
+      "target": "6-8 minutes",
+      "angle": "Explain the mechanism step by step, include one worked example and one common misconception."
+    },
+    "short": {
+      "target": "under 60 seconds",
+      "angle": "One surprising mechanism, hook in the first 2 seconds, one clear takeaway."
+    }
+  },
+  "pillars": {
+    "money": 1.0,
+    "tech": 1.0,
+    "science": 1.0
+  },
+  "pillar_descriptions": {
+    "money": "how everyday money systems work (banks, credit, markets, prices)",
+    "tech": "how everyday technology works (phones, internet, batteries, security)",
+    "science": "how everyday natural and physical phenomena work (weather, body, energy, space)"
+  },
+  "dedupe": {
+    "jaccard_threshold": 0.6
+  },
+  "gemini": {
+    "mode": "topup",
+    "model_hint": "flash",
+    "ideas_per_call": 12
+  },
+  "retry": {
+    "attempts": 3,
+    "base_delay_seconds": 2
+  },
+  "voice": {
+    "selected": "en_US-ljspeech-high",
+    "candidates": [
+      {
+        "id": "en_US-ljspeech-high",
+        "path": "en/en_US/ljspeech/high"
+      },
+      {
+        "id": "en_US-ljspeech-medium",
+        "path": "en/en_US/ljspeech/medium"
+      },
+      {
+        "id": "en_US-libritts-high",
+        "path": "en/en_US/libritts/high"
+      },
+      {
+        "id": "en_US-lessac-medium (CONTROL, expected to be flagged)",
+        "path": "en/en_US/lessac/medium"
+      }
+    ]
+  },
+  "seed_topics": {
+    "money": [
+      "How inflation works",
+      "How credit scores are calculated",
+      "How compound interest grows money",
+      "How banks create money",
+      "How stock exchanges match buyers and sellers",
+      "How index funds work",
+      "How a mortgage is structured",
+      "How credit cards make money",
+      "How insurance companies set prices",
+      "How exchange rates are set",
+      "How buy now pay later works",
+      "How central banks control interest rates",
+      "How a bond works",
+      "How a debit card payment moves money",
+      "How subscription pricing tricks work",
+      "How a loan repayment schedule works",
+      "How cryptocurrency transactions get verified",
+      "How a pension fund works",
+      "How a recession spreads through an economy",
+      "How supply and demand set a price",
+      "How a bank run happens",
+      "How a savings account earns interest",
+      "How a stock split changes a share",
+      "How minimum payments keep debt alive"
+    ],
+    "tech": [
+      "How GPS finds your location",
+      "How Wi-Fi sends data through the air",
+      "How a touchscreen detects your finger",
+      "How noise-cancelling headphones work",
+      "How video compression shrinks files",
+      "How QR codes store data",
+      "How password hashing protects accounts",
+      "How the internet routes a message",
+      "How lithium-ion batteries store energy",
+      "How a camera focuses automatically",
+      "How encryption keeps messages private",
+      "How a search engine ranks pages",
+      "How a fingerprint sensor works",
+      "How an SSD stores data",
+      "How Bluetooth pairs two devices",
+      "How streaming services buffer video",
+      "How contactless payments work",
+      "How regenerative braking recovers energy",
+      "How a CPU runs instructions",
+      "How autocorrect predicts words",
+      "How two-factor authentication works",
+      "How cloud storage keeps your files safe",
+      "How a smart speaker hears its wake word",
+      "How an electric motor spins"
+    ],
+    "science": [
+      "How vaccines train the immune system",
+      "How airplanes stay in the air",
+      "How tides are caused",
+      "How a microwave heats food",
+      "How a refrigerator moves heat",
+      "How thunder and lightning form",
+      "How a lunar eclipse happens",
+      "How plants turn light into food",
+      "How magnets work",
+      "How sound travels",
+      "How rainbows form",
+      "How earthquakes are measured",
+      "How antibiotics kill bacteria",
+      "How a nuclear reactor makes electricity",
+      "How solar panels make electricity",
+      "How sleep resets the brain",
+      "How the eye sees color",
+      "How black holes form",
+      "How the seasons happen",
+      "How clouds stay in the sky",
+      "How DNA gets copied",
+      "How volcanoes erupt",
+      "How fireworks get their colors",
+      "How a thermometer measures temperature"
+    ]
+  }
+}
