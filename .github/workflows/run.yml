@@ -1,0 +1,66 @@
+
+name: ytbot
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "What to run"
+        type: choice
+        default: selftest
+        options:
+          - selftest
+          - plan
+          - weekly
+          - env-check
+          - verify-voices
+          - gemini-check
+          - status
+  schedule:
+    # Every Sunday 06:17 UTC: roll the calendar forward one week
+    - cron: "17 6 * * 0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ytbot-data
+  cancel-in-progress: false
+
+env:
+  TASK: ${{ inputs.task || 'weekly' }}
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Self-test (offline, always runs first)
+        run: python3 ytbot.py selftest
+
+      - name: Install ffmpeg
+        if: ${{ env.TASK == 'env-check' }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Run task
+        if: ${{ env.TASK != 'selftest' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 ytbot.py "$TASK"
+
+      - name: Save results back to the repo
+        if: ${{ always() }}
+        run: |
+          mkdir -p data
+          git config user.name "ytbot"
+          git config user.email "ytbot@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "No data changes to save."
+          else
+            git commit -m "ytbot: $TASK"
+            git pull --rebase
+            git push
+          fi
